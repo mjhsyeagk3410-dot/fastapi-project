@@ -1,5 +1,5 @@
 """
-Pydantic
+Pydantic(파이덴틱)
 - 데이터 구조화 (클래스)
 - 데이터 타입 유효성 검증
 - JSON 자동 변환
@@ -28,6 +28,8 @@ initial_items = [
     Item(id=2, name="Item B", color=ItemColor.green),
 ]
 
+# 위 initial_items를 더 쉽게 쓰기 위해 쓰는방법
 # 딕셔너리 dict[키, 값]
 # {키: 값 for 변수 in 리스트} 딕셔너리 컴프리핸션
+# item은 i로 축약해도됨(가독성을 신경써서 item으로 한것)
 prod_items : dict[int, Item] = { item.id: item for item in initial_items}
