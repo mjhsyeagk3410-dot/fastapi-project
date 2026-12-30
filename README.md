@@ -3,7 +3,36 @@
 ## 1교시
 
 - fastapi를 위한 개발 환경 세팅 및 가상환경 세팅 및 fastapi[standard] 설치
+- main.py 수정 및 입력 / uv run fastapi dev로 서버 실행해보기
 
 ## 2교시
 
-- main.py 수정
+- 서버의 docs 들어가보기
+- 테스트방법1: 터미널에서 curl http://localhost:8000/ 를 사용해서 {"message":"Hello World"}(fastapi-project) 확인
+- 테스트방법2: 터미널에서 curl http://localhost:8000/ -i 를 사용해서
+  date: Wed, 30 Dec 2026 01:17:03 GMT
+  server: uvicorn
+  content-length: 25
+  content-type: application/json
+
+{"message":"Hello World"} 확인
+
+- 터미널: curl http://localhost:8000/ping 하면
+  {"status":"pong"}이 나옴
+- 터미널: curl http://localhost:8000/items/123 하면
+  {"item_id":123}이 나옴
+- 터미널: curl http://localhost:8000/items/abc 하면
+  {"detail":[{"type":"int_parsing","loc":["path","item_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]}이 나옴
+- 터미널 curl http://localhost:8000/items/abc -i 하면
+  HTTP/1.1 422 Unprocessable Content
+  date: Wed, 30 Dec 2026 01:30:31 GMT
+  server: uvicorn
+  content-length: 152
+  content-type: application/json
+
+{"detail":[{"type":"int_parsing","loc":["path","item_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"abc"}]} 이 나옴
+
+- 루트에 routers 폴더 만들기
+- routers/(언더바2개)init(언더바2개).py 파일을 만들기. 언더바를 '별'로 인식해서 텍스트 그대로 씀.
+- main.py에 있던 item_id 블럭을 routers/items.py로 잘라내서 가져오기. 여기서 router = APIRouter(prefix="/items") 선언을 해서 @app.get이 아닌 @app.router로 변경해야함
+-
