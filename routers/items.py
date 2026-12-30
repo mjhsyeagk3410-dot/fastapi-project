@@ -8,6 +8,7 @@ router = APIRouter(prefix="/items", tags=["상품"])
 # http://127.0.0.1:8000/items/123
 # 쿼리 매개변수 q : query
 # http://127.0.0.1:8000/items/123?q=abc&price=20000
+# -> 이 화살표 표시는 리턴을 표시함
 # =============================================================
 @router.get("/{item_id}", summary="개별 상품 조회")
 def read_item(item_id : int) -> Item:

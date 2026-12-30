@@ -50,4 +50,8 @@
 - item.py, item.py 수정
 - HTTPException 불러오기, ItemColor 불러오기
 - http://localhost:8000/redoc 으로 들어가서 확인하는 방법
--
+
+## 추가 복습 특강
+
+- 주석 몇개 수정
+- **init**.py를 안쓰면 에러가 뜨게됨 왜? 패키지를 찾아갈때 경로를 찾아가게 만들어주는것. (별표는 언더바임)
