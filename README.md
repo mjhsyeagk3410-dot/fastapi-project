@@ -35,4 +35,12 @@
 - 루트에 routers 폴더 만들기
 - routers/(언더바2개)init(언더바2개).py 파일을 만들기. 언더바를 '별'로 인식해서 텍스트 그대로 씀.
 - main.py에 있던 item_id 블럭을 routers/items.py로 잘라내서 가져오기. 여기서 router = APIRouter(prefix="/items") 선언을 해서 @app.get이 아닌 @app.router로 변경해야함
--
+
+## 3교시 (오전수업끝)
+
+- items.py 수정
+- 터미널: curl http://localhost:8000/items/123\?\=keyboard 하면
+  {"item_id":123,"q":null}이 나옴
+- 미니 미션: 0점
+- models 폴더 만들고 그 안에 item.py 파일 만들기 또 여기에도 **init**.py 추가하기
+- item.py 수정하기
