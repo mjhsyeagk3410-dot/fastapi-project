@@ -44,3 +44,10 @@
 - 미니 미션: 0점
 - models 폴더 만들고 그 안에 item.py 파일 만들기 또 여기에도 **init**.py 추가하기
 - item.py 수정하기
+
+## 4교시 (오후수업 시작)
+
+- item.py, item.py 수정
+- HTTPException 불러오기, ItemColor 불러오기
+- http://localhost:8000/redoc 으로 들어가서 확인하는 방법
+-
