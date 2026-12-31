@@ -102,9 +102,28 @@ item.py
 items.py
 
 - 2번에 ItemUpdat 추가
--
+- 43~48번에 patch하기 위한 코드 추가
 
 ## 3교시 (오전수업끝)
+
+### 패치 배우기
+
+items.py
+
+- 48번 패스 지우고, if문 추가(49번줄까지)
+- 51-58번 추가
+
+### 삭제 배우기
+
+items.py
+
+- 60~69번 추가
+
+### supabase
+
+- uv add "psycopg[binary]" python-dotenv
+- supabase에서 새 프로젝트 만들고 비밀번호랑 연결해주는 코드 복사해서 .env에 DATABASE_URL=로 추가
+- .gitignore에 .env 포함시키기
 
 ## 4교시 (오후수업시작)
 

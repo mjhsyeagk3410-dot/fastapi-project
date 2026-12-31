@@ -45,4 +45,25 @@ def create_item(item: Item) -> Item:
 # =============================================================
 @router.patch("/{item_id}", summary="상품 수정")
 def update_item(item_id:int, item: ItemUpdate) -> Item:
-    pass
+    if item_id not in prod_items:
+        raise HTTPException(status_code=404, detail="없는 아이템입니다.")
+
+    # 1. 수정할 필드만 추출
+    update_data = item.model_dump(exclude_unset=True)
+    # 2. 기존 상품을 복제(변경할 필드만 덮어쓰기)
+    item_data = prod_items[item_id].model_copy(update=update_data)
+    # 3. 저장
+    prod_items[item_id] = item_data
+    # 4. 수정한 데이터 반환
+    return item_data
+
+# =============================================================
+# 상품 삭제 DELETE
+# 204 - 성공 + 응답 본문이 없다.
+# =============================================================
+@router.delete("/{item_id}", summary="상품 삭제", status_code=204)
+def delete_item(item_id: int) -> None:
+    if item_id not in prod_items:
+        raise HTTPException(status_code=404, detail="없는 아이템입니다.")
+
+    del prod_items[item_id]
