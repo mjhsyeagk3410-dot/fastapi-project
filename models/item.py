@@ -23,6 +23,11 @@ class Item(BaseModel):
     name: str = Field(description="상품명")
     color: ItemColor | None = Field(default=None, description="상품 색상")
 
+# 수정 요청할 때 사용할 모델
+class ItemUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=3, description="상품명")
+    color: ItemColor | None = Field(default=None, description="상품색상")
+
 initial_items = [
     Item(id=1, name="Item A", color=ItemColor.red),
     Item(id=2, name="Item B", color=ItemColor.green),

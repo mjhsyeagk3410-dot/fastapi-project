@@ -79,6 +79,31 @@ curl http://localhost:8000/ -i
 
 ## 2교시
 
+### items.py
+
+- 20번 read_items() 괄호안에 color: ItemColor | None=None 추가
+- 23-25번줄 if문 추가
+- 28번줄 리턴안에 if item.color == color 추가
+- 나머지 깃허브 커밋 내역 참고
+
+### 업데이트 배우기(demo.py)
+
+- 루트에 demo.py 만들기
+- exclude_unset=True 세팅되지 않은것은 true하겠다.
+- model_dump()
+- model_copy()
+
+### 패치 배우기
+
+item.py
+
+- 새 클래스 추가(ItemUpdate) 26-29줄
+
+items.py
+
+- 2번에 ItemUpdat 추가
+-
+
 ## 3교시 (오전수업끝)
 
 ## 4교시 (오후수업시작)

@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from models.item import Item, ItemColor, prod_items
+from models.item import Item, ItemColor, ItemUpdate, prod_items
 
 router = APIRouter(prefix="/items", tags=["상품"])
 
@@ -17,11 +17,15 @@ def read_item(item_id : int) -> Item:
 # 상품 목록 조회 (GET)
 # =============================================================
 @router.get("", summary="상품 목록 조회")
-def read_items() -> list[Item]:
+def read_items(color: ItemColor | None=None) -> list[Item]:
     items = list(prod_items.values())
-    # TODO: DB Query 조회
-    return [item for item in items]
-# 리턴값시뮬레이션 items에서 item을 가져오는 배열 [Item A, Item B, Item C, ...]
+
+    # 색상 파라메터가 없을 때는 전체 상품 리턴
+    if color is None:
+        return items
+    
+    # 색상 파라메터가 지정됐을때
+    return [item for item in items if item.color == color]
 
 # =============================================================
 # 상품 등록 (POST)
@@ -35,3 +39,10 @@ def create_item(item: Item) -> Item:
     # 딕셔너리[키] = 값 (수정, 추가) - subscription문법
     prod_items[item.id] = item
     return item
+
+# =============================================================
+# 상품 수정 PATCH
+# =============================================================
+@router.patch("/{item_id}", summary="상품 수정")
+def update_item(item_id:int, item: ItemUpdate) -> Item:
+    pass
