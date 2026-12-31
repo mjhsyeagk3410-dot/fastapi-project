@@ -130,6 +130,21 @@ items.py
 ### supabase 활용
 
 - supabase에 질문잡담방 쿼리문 복사해서 sql에 넣고 실행하기
--
+- 다음주에 돌아올 커밋 하나 해놓기
+- 프로젝트 폴더 루트에 db 폴더 만들기
+
+### db폴더
+
+- **init**.py랑 database.py만들기
+- test_db.py만들기
+
+### database.py
+
+- 파일 작성
+
+### test_db.py
+
+- 파일작성
+- 실행할때는 uv run python -m db.test_db
 
 ## 추가 복습 특강
