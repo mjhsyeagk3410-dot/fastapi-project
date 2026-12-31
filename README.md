@@ -119,7 +119,7 @@ items.py
 
 - 60~69번 추가
 
-### supabase
+### supabase에 연결하기
 
 - uv add "psycopg[binary]" python-dotenv
 - supabase에서 새 프로젝트 만들고 비밀번호랑 연결해주는 코드 복사해서 .env에 DATABASE_URL=로 추가
@@ -127,6 +127,6 @@ items.py
 
 ## 4교시 (오후수업시작)
 
-### supabase
+### supabase 활용
 
 ## 추가 복습 특강
