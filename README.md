@@ -129,4 +129,7 @@ items.py
 
 ### supabase 활용
 
+- supabase에 질문잡담방 쿼리문 복사해서 sql에 넣고 실행하기
+-
+
 ## 추가 복습 특강
