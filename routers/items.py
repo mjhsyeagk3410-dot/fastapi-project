@@ -4,11 +4,7 @@ from models.item import Item, ItemColor, prod_items
 router = APIRouter(prefix="/items", tags=["상품"])
 
 # =============================================================
-# 경로 데코레이터
-# http://127.0.0.1:8000/items/123
-# 쿼리 매개변수 q : query
-# http://127.0.0.1:8000/items/123?q=abc&price=20000
-# -> 이 화살표 표시는 리턴을 표시함
+# 상품 개별 조회 (GET)
 # =============================================================
 @router.get("/{item_id}", summary="개별 상품 조회")
 def read_item(item_id : int) -> Item:
@@ -17,14 +13,25 @@ def read_item(item_id : int) -> Item:
     
     return prod_items[item_id]
 
-# 퀴즈1 상품Id, 가격, 수량을 입력받아서 합계금액을 반환 라우터
-# http://localhost:8000/items/order/1234?price=1000&qty=5
-# 멈춘 이유: 뭐 어디서부터 시작을 해야하는지 잘모르겠음. 
-# 일단 생각이 드는건 위에 item_id는 id고, q는 상품이름, price가 가격이면, 
-# 합계금액을 만들려면 연산함수를 써서 조건식을 만들어서 합계를 받는방식인건가? 
-# 일단 위 qty는 담은 수량을 의미하는것같고. 답은 애초에 새로운 라우터 블럭을 만들어야했고, 
-# /order/를 추가해야했고 이후에는 이제 다시 타입 명시를 하고 리턴에서 합계금액을 만들기 위한 
-# 연산자를 써서 만드는거였음
-@router.get("/order/{item_id}")
-def sum_price(item_id: int, price: int = 1000, qty: int = 1):
-    return{"sum_price": price * qty}
+# =============================================================
+# 상품 목록 조회 (GET)
+# =============================================================
+@router.get("", summary="상품 목록 조회")
+def read_items() -> list[Item]:
+    items = list(prod_items.values())
+    # TODO: DB Query 조회
+    return [item for item in items]
+# 리턴값시뮬레이션 items에서 item을 가져오는 배열 [Item A, Item B, Item C, ...]
+
+# =============================================================
+# 상품 등록 (POST)
+# =============================================================
+# prefix="/items"
+@router.post("", summary="상품 등록", status_code=201)
+def create_item(item: Item) -> Item:
+    if item.id in prod_items:
+        raise HTTPException(status_code=400, detail="이미 등록된 상품입니다.")
+
+    # 딕셔너리[키] = 값 (수정, 추가) - subscription문법
+    prod_items[item.id] = item
+    return item

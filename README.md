@@ -1,5 +1,14 @@
 # 05 backend day1 project / fastapi-project
 
+```sh
+# 서버 실행 명령어
+uv run fastapi dev
+
+# 테스트 방법
+curl http://localhost:8000/
+curl http://localhost:8000/ -i
+```
+
 # 261230(수)
 
 ## 1교시
@@ -61,6 +70,12 @@
 # 261231 (목)
 
 ## 1교시
+
+- post 쓰는 법 실습하기(items.py)
+- status_code=201
+- subscription문법
+- post는 파라미터 전달을 하지 않는다
+- post를 하고 get을 하는 플로우 진행해봄
 
 ## 2교시
 
